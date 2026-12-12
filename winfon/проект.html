@@ -1,0 +1,162 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="WPSystem/Apps/Quenesi Store" href="css/style.css">
+  <link rel="stylesheet" href="css/style_2.css">
+  <title>WPSystem/Apps/Quenesi Store</title>
+  <link rel=icon href=../картинки/winфото/иконка.png sizes=any>
+  <meta name="description" content="">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+
+  <link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+<button class="ybutton" onclick="window.location.href='../index.html';">
+  <img src="../картинки/стрелка назад.png" />
+</button>
+<div class="a" id="a">
+  <div class="con meta" id="con_meta">
+    <div class="fake-terminal" id="terminal-box">
+      <div id="terminal-output"></div>
+
+      <div class="input-line">
+        <span class="prompt">... $</span>
+        <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <div class="info meta" id="info_meta">
+      <nav class="app-menubar">
+        <div class="dropdown">
+          <button class="dropbtn">Справка</button> <!-- Reference -->
+          <ul class="dropdown-content">
+            <li><a class="aaa" href="#">Эта кнопка нечего не делает.</a></li> <!-- This button does nothing. -->
+            <li><a class="aaa" href="#">Эта тоже.</a></li> <!-- This one too. -->
+            <li><a class="aaa" href="#">Ну угадай.</a></li> <!-- Well, guess what. -->
+            <li><a class="aaa" href="#">Ого эта кнопка нечего не делает.</a></li> <!-- Wow, this button doesn't do anything. -->
+
+            <li class="divider"></li>
+
+            <li><a class="aaa" href="#">Информацию не даёт.</a></li> <!-- Does not provide information. -->
+            <li><a class="aaa" href="#">Сомнительная кнопка может даже что-то делает.</a></li> <!-- A dubious button might even do something. -->
+
+            <li class="divider"></li>
+
+            <li><a class="aaa" href="#">Условия нечего не деланья.</a></li> <!-- The conditions are not to do nothing. -->
+
+            <li class="divider"></li>
+
+            <li><a href="#" onclick="closeSite()" class="aaa">Выйти...</a></li> <!-- Exit... -->
+            <li><a href="#" class="aaa">...</a></li> <!-- ... -->
+          </ul>
+        </div>
+      </nav>
+    <div class="b">
+      <button class="dropbtn2">Абобе программатор</button> <!-- Abobe programmer -->
+    </div>
+    <div class="c">
+      <div class="hr"></div>
+    </div>
+    <div class="d">
+      <h1 id="title" >8 Вареник VPN</h1> <!-- 8 Вареник VPN -->
+    </div>
+    <div class="f">
+      <p id="desc" >[ВСТАВИТЕ-ТЕКСТ-ЧТО-ЭТО-УЖАССНАЯ-ОБОЛОЧКА-ТОР-ТЕХНОЛОГИИ]</p> <!-- [INSERT-TEXT-WHAT-IS-THIS-HORRIBLE-SHELL-TOR-EXPERT-BUNDLE] -->
+    </div>
+  </div>
+  <div class="don meta" id="don_meta">
+    <button class="shelf-1tn" onclick="first_button()" id="shelf-1tn">Cкачать</button> <!-- Download-->
+  </div>
+  <div class="prog meta" id="prog_meta">
+    <iframe class="iframe" id="iframe" src="https://www.liveinternet.ru/"></iframe>
+  </div>
+</div>
+
+<script src="js/app_2.js"></script>
+
+<script>
+  let open = null;
+
+  var closeSite = function() {
+    history.back();
+  };
+
+  var first_button = function() {
+    window.open(open);
+  };
+
+  const projectsDatabase = {
+    "8_Вареник_VPN": {
+      title: "8 Вареник VPN",
+      desc: "[ВСТАВИТЕ-ТЕКСТ-ЧТО-ЭТО-УЖАССНАЯ-ОБОЛОЧКА-ТОР-ТЕХНОЛОГИИ]",
+      download: "https://github.com/rn-mMm/TOR-obhadnik-vpn/releases/download/release/default.exe",
+      Id: false
+    },
+    "эм не знаю что писать": {
+      title: "ТРЁХГЛАВИЕ",
+      desc: "Эта игра — это такой гибрид, вроде старых портативок Game & Watch. Ты" +
+          " играешь за Марио и Clamper, где уровни переключаются по очереди, а босы - как в Donkey Kong Junior." +
+          " Графика сделана в стиле первого Game Boy с треугольниками.",
+      download: "2.png",
+      Id: false
+    }
+  };
+
+  const defaultProject = {
+    title: "",
+    desc: "",
+    download: null,
+    Id: true
+  };
+
+  function initDynamicInterface() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectKey = urlParams.get('project');
+
+    let currentProject = (projectKey && projectsDatabase[projectKey])
+      ? projectsDatabase[projectKey]
+      : defaultProject;
+
+    const titleEl = document.getElementById('title');
+    const descEl = document.getElementById('desc');
+    if (titleEl) titleEl.innerText = currentProject.title;
+    if (descEl) descEl.innerText = currentProject.desc;
+
+    open = currentProject.download;
+
+    if (currentProject.Id) {
+      const containerA = document.getElementById('a');
+      if (containerA) {
+        containerA.style.gridTemplateAreas = "none";
+        containerA.style.gridTemplateColumns = "1fr";
+        containerA.style.gridTemplateRows = "1fr";
+      }
+
+      document.getElementById('don_meta').style.display = "none";
+      document.getElementById('info_meta').style.display = "none";
+
+      const progMeta = document.getElementById('prog_meta');
+      progMeta.style.display = "block";
+      progMeta.style.zIndex = "10"
+      progMeta.style.height = "100%";
+      progMeta.style.width = "100%";
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', initDynamicInterface);
+</script>
+
+
+</body>
+
+</html>
