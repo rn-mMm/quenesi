@@ -469,7 +469,6 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.search = `?project=${arg1}`;
         } else {
           output.innerHTML += '<span style="color: #ff976b;">Предупреждение: укажите имя поректа которую хотите открыть (например: remox 8_Вареник_VPN)</span><br>';
-          window.location.search = `?project=${arg1}`;
         }
       break;
       case 'download':
