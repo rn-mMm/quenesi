@@ -9,85 +9,104 @@
     <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel=stylesheet>
     <style>
-body {
-    background-color: #121212;
-    color: #ffffff;
-    font-family: "LXGW WenKai TC", cursive;
-    font-weight: 400;
-    font-style: normal;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    margin: 0;
-    text-align: center;
-}
-h1 { color: #f55555; font-size: 10.5rem; }
-p { color: #888; font-size: 3.2rem; }
-a {
-    color: #ffffff;
-    text-decoration: none;
-    transition: all 0.2s ease-in-out;
-}
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                font-family: "LXGW WenKai TC", cursive;
+                font-weight: 400;
+                font-style: normal;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+                margin: 0;
+                text-align: center;
+            }
+            h1 { color: #f55555; font-size: 10.5rem; }
+            p { color: #888; font-size: 3.2rem; }
+            a {
+                color: #ffffff;
+                text-decoration: none;
+                transition: all 0.2s ease-in-out;
+            }
+            img{
+                height: 300px ;
+            }
 
-a:visited {
-    color: #d3d3d3;
-}
+            a:visited {
+                color: #d3d3d3;
+            }
 
-a:hover {
-    color: #ff7ebc;
-    text-decoration: underline;
-}
-
+            a:hover {
+                color: #ff7ebc;
+                text-decoration: underline;
+            }
+            @media (max-width: 768px) {
+                h1 {
+                    font-size: 6.75rem;
+                }
+                p {
+                    font-size: 2.1rem;
+                }
+                img{
+                    height: 200px ;
+                }
+            }
     </style>
 </head>
-<body><h1>404</h1>
-<p>A где мой сайтик :(</p>
-<p><a href=index.html>перейти на главную</a></p><img src="сайт в разроботке/qaz.png" alt="Описание картинки" height=300>
-<script>document.addEventListener('DOMContentLoaded', () => {
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-    const now = new Date();
-    const audio = document.getElementById('dscnhtk');
+<body>
 
-    if (now.getDate() === 3 && now.getMonth() === 8) {
-        console.log("Я календарь переверну");
-        console.log("И снова");
-        console.log("Never gonna give you up");
-        console.log("Say goodbye");
-        console.log("*Звук выстрела*");
+    <h1>404</h1>
+    <p>A где мой сайтик :(</p>
+    <p>
+    <a href=index.html>перейти на главную</a></p><img src="сайт в разроботке/qaz.png" alt="Описание картинки">
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const now = new Date();
+        const audio = document.getElementById('dscnhtk');
+
+        if (now.getDate() === 3 && now.getMonth() === 8) {
+            console.log("Я календарь переверну");
+            console.log("И снова");
+            console.log("Never gonna give you up");
+            console.log("Say goodbye");
+            console.log("*Звук выстрела*");
 
 
-    } else if (now.getDate() === 1 && now.getMonth() === 4) {
-        console.log("Анекдотов сегодня не будет");
+        } else if (now.getDate() === 1 && now.getMonth() === 4) {
+            console.log("Анекдотов сегодня не будет");
 
-    } else {
-        window.anekdot_count = 1;
+        } else {
+            window.anekdot_count = 1;
 
-        const originalWrite = document.write;
-        document.write = function(text) {
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = text;
+            const originalWrite = document.write;
+            document.write = function(text) {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = text;
 
-            const jokeText = tempDiv.innerText || tempDiv.textContent;
+                const jokeText = tempDiv.innerText || tempDiv.textContent;
 
-            console.log("%cАнекдот дня:", "color: #007BFF; font-weight: bold; font-size: 14px;");
-            console.log(jokeText.trim());
+                console.log("%cАнекдот дня:", "color: #007BFF; font-weight: bold; font-size: 14px;");
+                console.log(jokeText.trim());
 
-            document.write = originalWrite;
-        };
+                document.write = originalWrite;
+            };
 
-        const script = document.createElement('script');
-        script.src = 'https://www.anekdot.ru/rss/randomu.html';
-        script.charset = 'utf-8';
+            const script = document.createElement('script');
+            script.src = 'https://www.anekdot.ru/rss/randomu.html';
+            script.charset = 'utf-8';
 
-        script.onerror = function() {
-            console.error('Не удалось загрузить официальный скрипт Анекдот.ру');
-            document.write = originalWrite;
-        };
+            script.onerror = function() {
+                console.error('Не удалось загрузить официальный скрипт Анекдот.ру');
+                document.write = originalWrite;
+            };
 
-        document.body.appendChild(script);
-    }
-});</script>
+            document.body.appendChild(script);
+        }
+    });
+    </script>
 </body>
 </html>
