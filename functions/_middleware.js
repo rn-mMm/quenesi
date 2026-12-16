@@ -27,6 +27,9 @@ export async function onRequest(context) {
     `;
 
     const loaderHTML = `
+    <div class="gtranslate_wrapper"></div>
+    <script>window.gtranslateSettings = {"default_language":"ru","native_language_names":true,"detect_browser_language":true,"languages":["ru","en"],"wrapper_selector":".gtranslate_wrapper"}</script>
+    <script src="https://cdn.gtranslate.net/widgets/latest/lc.js" defer></script>
     <div id="page-loader" class="QWER1111111TY" > 
         <div class="animated-element">
           <img src="../картинки/pfuheibr.svg" />

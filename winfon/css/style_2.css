@@ -323,12 +323,12 @@ html, body{
   }
 
   .dropbtn, .dropbtn2 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     padding: 4px 8px;
   }
 
   .info h1 {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     text-align: center;
   }
 
@@ -345,6 +345,9 @@ html, body{
     overflow-y: auto;
     overflow-x: hidden;
 
+  }
+  .hr {
+    width: 97%;
   }
 
   .fake-terminal {
